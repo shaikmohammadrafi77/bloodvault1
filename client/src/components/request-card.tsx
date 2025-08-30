@@ -31,7 +31,7 @@ export function RequestCard({ request }: RequestCardProps) {
     }
   };
 
-  const timeAgo = formatDistanceToNow(new Date(request.createdAt), { addSuffix: true });
+  const timeAgo = formatDistanceToNow(new Date(request.createdAt || Date.now()), { addSuffix: true });
 
   return (
     <div className={`bg-card border-l-4 ${getBorderColor(request.urgencyLevel)} rounded-lg p-6 shadow-lg border`}>

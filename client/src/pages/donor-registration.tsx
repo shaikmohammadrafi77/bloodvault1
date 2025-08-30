@@ -206,7 +206,7 @@ export default function DonorRegistration() {
                           <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                             <FormControl>
                               <Checkbox
-                                checked={field.value}
+                                checked={field.value || false}
                                 onCheckedChange={field.onChange}
                                 data-testid="checkbox-blood-donation"
                               />
@@ -225,7 +225,7 @@ export default function DonorRegistration() {
                           <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                             <FormControl>
                               <Checkbox
-                                checked={field.value}
+                                checked={field.value || false}
                                 onCheckedChange={field.onChange}
                                 data-testid="checkbox-organ-donation"
                               />
@@ -244,7 +244,7 @@ export default function DonorRegistration() {
                           <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                             <FormControl>
                               <Checkbox
-                                checked={field.value}
+                                checked={field.value || false}
                                 onCheckedChange={field.onChange}
                                 data-testid="checkbox-emergency-contact"
                               />

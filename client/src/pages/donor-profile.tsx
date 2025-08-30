@@ -234,7 +234,7 @@ export default function DonorProfile() {
                       <span className="text-sm text-muted-foreground">Member Since</span>
                       <span className="text-sm text-foreground flex items-center" data-testid="text-member-since">
                         <Calendar className="mr-1" size={14} />
-                        {format(new Date(user.createdAt), 'MMM yyyy')}
+                        {format(new Date(user.createdAt || Date.now()), 'MMM yyyy')}
                       </span>
                     </div>
                   </div>
@@ -388,8 +388,8 @@ export default function DonorProfile() {
                                 {match.request.urgencyLevel.charAt(0).toUpperCase() + match.request.urgencyLevel.slice(1)} Priority
                               </p>
                             </div>
-                            <Badge className={getMatchStatusColor(match.status)}>
-                              {match.status.charAt(0).toUpperCase() + match.status.slice(1)}
+                            <Badge className={getMatchStatusColor(match.status || 'pending')}>
+                              {(match.status || 'pending').charAt(0).toUpperCase() + (match.status || 'pending').slice(1)}
                             </Badge>
                           </div>
                           
@@ -504,15 +504,15 @@ export default function DonorProfile() {
                                    match.status === 'declined' ? 'Match Declined' : 'Match Pending'}
                                 </h4>
                                 <span className="text-sm text-muted-foreground" data-testid={`text-history-date-${match.id}`}>
-                                  {formatDistanceToNow(new Date(match.createdAt), { addSuffix: true })}
+                                  {formatDistanceToNow(new Date(match.createdAt || Date.now()), { addSuffix: true })}
                                 </span>
                               </div>
                               <p className="text-sm text-muted-foreground mb-3" data-testid={`text-history-details-${match.id}`}>
                                 {match.request.bloodType} blood donation for {match.request.patientName} at {match.request.hospital.name}
                               </p>
                               <div className="flex items-center text-sm">
-                                <Badge className={getMatchStatusColor(match.status)}>
-                                  {match.status.charAt(0).toUpperCase() + match.status.slice(1)}
+                                <Badge className={getMatchStatusColor(match.status || 'pending')}>
+                                  {(match.status || 'pending').charAt(0).toUpperCase() + (match.status || 'pending').slice(1)}
                                 </Badge>
                                 <span className="ml-4 text-muted-foreground">
                                   Case #{match.request.id.slice(-8)}

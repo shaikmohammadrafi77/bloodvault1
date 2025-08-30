@@ -194,3 +194,10 @@ export type MatchWithDetails = Match & {
   request: RequestWithHospital;
   donor: DonorWithUser;
 };
+
+// Extended user type for frontend
+export type UserWithProfile = User & {
+  userType: 'donor' | 'hospital' | 'user';
+  donor?: DonorWithUser;
+  hospital?: HospitalWithUser;
+};

@@ -4,7 +4,12 @@ import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 
 export default function HeroSection() {
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<{
+    donors: string;
+    livesSaved: string;
+    hospitals: string;
+    responseTime: string;
+  }>({
     queryKey: ['/api/stats'],
     retry: false,
   });
@@ -47,25 +52,25 @@ export default function HeroSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
           <div className="text-center">
             <div className="text-3xl font-bold text-primary-foreground" data-testid="text-donors">
-              {stats?.donors || '12,847'}
+              {stats?.donors ?? '12,847'}
             </div>
             <div className="text-primary-foreground/80">Active Donors</div>
           </div>
           <div className="text-center">
             <div className="text-3xl font-bold text-primary-foreground" data-testid="text-lives-saved">
-              {stats?.livesSaved || '2,156'}
+              {stats?.livesSaved ?? '2,156'}
             </div>
             <div className="text-primary-foreground/80">Lives Saved</div>
           </div>
           <div className="text-center">
             <div className="text-3xl font-bold text-primary-foreground" data-testid="text-hospitals">
-              {stats?.hospitals || '298'}
+              {stats?.hospitals ?? '298'}
             </div>
             <div className="text-primary-foreground/80">Partner Hospitals</div>
           </div>
           <div className="text-center">
             <div className="text-3xl font-bold text-primary-foreground" data-testid="text-response-time">
-              {stats?.responseTime || '< 15min'}
+              {stats?.responseTime ?? '< 15min'}
             </div>
             <div className="text-primary-foreground/80">Avg Response</div>
           </div>

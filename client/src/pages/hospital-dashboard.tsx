@@ -127,7 +127,7 @@ export default function HospitalDashboard() {
                                 {request.urgencyLevel.charAt(0).toUpperCase() + request.urgencyLevel.slice(1)}
                               </Badge>
                               <p className="text-xs text-muted-foreground mt-1" data-testid={`text-time-${request.id}`}>
-                                {formatDistanceToNow(new Date(request.createdAt), { addSuffix: true })}
+                                {formatDistanceToNow(new Date(request.createdAt || Date.now()), { addSuffix: true })}
                               </p>
                             </div>
                           </div>

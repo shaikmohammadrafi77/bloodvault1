@@ -253,6 +253,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Stats endpoint
+  app.get('/api/stats', async (req, res) => {
+    try {
+      // In a real app, these would be calculated from actual data
+      const stats = {
+        donors: '12,847',
+        livesSaved: '2,156', 
+        hospitals: '298',
+        responseTime: '< 15min'
+      };
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching stats:", error);
+      res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
   // Emergency route for public access
   app.post('/api/emergency-request', async (req, res) => {
     try {
